@@ -12,7 +12,7 @@
   <section id="screen-home" class="screen">
     <!-- Poule en pixel art facon sprite de jeu : une rangee de pixels par rect.
          Elle trottine et pond des points derriere elle, en boucle. -->
-    <svg class="mark" viewBox="0 0 80 96" role="img" aria-label="Une poule qui pond des oeufs" preserveAspectRatio="xMidYMax meet">
+    <svg class="mark" viewBox="0 0 80 96" role="img" aria-label="Une poule qui pond des œufs" preserveAspectRatio="xMidYMax meet">
       <g fill="currentColor">
         <g class="hen">
           <!-- crete : deux bosses -->
@@ -68,37 +68,38 @@
       </g>
     </svg>
     <div class="ground" aria-hidden="true"></div>
-    <h1>Easter Eggs</h1>
-    <p class="subtitle"># des oeufs pondus en localhost</p>
+    <h1 id="home-title" tabindex="-1">Easter Eggs</h1>
+    <p class="subtitle"># des œufs pondus en localhost</p>
 
-    <a id="btn-website" class="btn btn-secondary" role="button" tabindex="0"
-       aria-disabled="true" target="_blank" rel="noopener">
-      Site bientot disponible
-    </a>
     <button id="btn-goto-pay" class="btn btn-primary" type="button">
-      Payer mes oeufs
+      Payer mes œufs
     </button>
-
     <p class="price-note" id="price-note"></p>
+
+    <a id="btn-website" class="btn btn-secondary hidden" target="_blank" rel="noopener">Voir le site</a>
+    <p id="website-soon" class="price-note">Site bientôt disponible</p>
   </section>
 
   <section id="screen-pay" class="screen hidden">
-    <button id="btn-back" class="btn-back" type="button" aria-label="Retour">&larr; retour</button>
+    <button id="btn-back" class="btn-back" type="button">&larr; retour</button>
+    <h1 id="pay-title" class="pay-title" tabindex="-1">Payer mes œufs</h1>
 
     <h2 id="sellers-heading">vendeur</h2>
     <div id="sellers" class="sellers" role="group" aria-labelledby="sellers-heading"></div>
 
-    <h2>quantite</h2>
+    <h2>quantité</h2>
     <div class="qty">
-      <button id="qty-minus" class="qty-btn" type="button" aria-label="Une boite de moins">&minus;</button>
+      <button id="qty-minus" class="qty-btn" type="button" aria-label="Une boîte de moins">&minus;</button>
       <span id="qty-value" class="qty-value">1</span>
-      <button id="qty-plus" class="qty-btn" type="button" aria-label="Une boite de plus">+</button>
+      <button id="qty-plus" class="qty-btn" type="button" aria-label="Une boîte de plus">+</button>
     </div>
 
     <p id="summary" class="summary" aria-live="polite"></p>
-    <p id="pay-warning" class="warning hidden">Paiement pas encore configure.</p>
+    <p id="pay-warning" class="warning hidden">Paiement en ligne indisponible, voyez avec le vendeur.</p>
 
-    <a id="btn-pay" class="btn btn-primary" role="button" tabindex="0" aria-disabled="true" target="_blank" rel="noopener">Choisissez un vendeur</a>
+    <!-- Par defaut le paiement est bloque : le lien n'apparait qu'avec un montant sur. -->
+    <a id="btn-pay" class="btn btn-primary hidden" target="_blank" rel="noopener"></a>
+    <button id="btn-pay-blocked" class="btn btn-primary" type="button" disabled>Choisissez un vendeur</button>
   </section>
 
   <footer class="footer">eggs.sh &mdash; 100% bio, 0% bug</footer>
