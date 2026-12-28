@@ -7,8 +7,9 @@
   --fond: #faf8f4;        /* coquille */
   --surface: #ffffff;
   --encre: #23201c;
-  --gris: #8a8377;
+  --gris: #6b655b;
   --trait: #e4dece;       /* paille, en filet */
+  --bord: #8f8778;        /* contour de ce qui se touche */
   --vert: #1f4d33;
   --vert-tint: #eef3ee;
   --rouge: #8f3a2c;
@@ -26,6 +27,7 @@
     --encre: #ece7dc;
     --gris: #918a7c;
     --trait: #322e25;
+    --bord: #7b7464;
     --vert: #8fc9a3;
     --vert-tint: #1d2a21;
     --rouge: #d98878;
@@ -84,10 +86,10 @@ body {
 
 /* --- La poule ---------------------------------------------------------
    Animation par pas (steps), comme un sprite de jeu : pas d'interpolation
-   fluide, ca doit saccader. Tout est desactive si la personne a demande a
-   reduire les animations. */
+   fluide, ca doit saccader. Tout s'arrete apres 12 secondes, et
+   rien ne bouge si la personne a demande a reduire les animations. */
 
-.hen { animation: bob 0.5s steps(2, end) infinite; }
+.hen { animation: bob 0.5s steps(2, end) 18; }
 
 @keyframes bob {
   0%   { transform: translateY(0); }
@@ -95,8 +97,8 @@ body {
   100% { transform: translateY(4px); }
 }
 
-.leg-a, .foot-a { animation: step-a 0.5s steps(2, end) infinite; }
-.leg-b, .foot-b { animation: step-b 0.5s steps(2, end) infinite; }
+.leg-a, .foot-a { animation: step-a 0.5s steps(2, end) 18; }
+.leg-b, .foot-b { animation: step-b 0.5s steps(2, end) 18; }
 
 @keyframes step-a {
   0%   { transform: translateX(0); }
@@ -112,7 +114,7 @@ body {
    decales. Chaque oeuf sort, se pose, derive, disparait, puis attend. */
 .egg {
   opacity: 0;
-  animation: lay 4.5s steps(8, end) infinite;
+  animation: lay 4.5s steps(8, end) 2;
 }
 .egg-2 { animation-delay: 1.5s; }
 .egg-3 { animation-delay: 3s; }
@@ -194,6 +196,10 @@ h1 {
   .subtitle { white-space: nowrap; }
 }
 
+h1:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--vert); outline-offset: 3px; }
+.pay-title { font-size: 1.35rem; margin: 0; }
+
 .price-note {
   margin: 1.25rem 0 0;
   font-family: var(--mono);
@@ -230,13 +236,13 @@ h1 {
 
 .btn-secondary {
   background: var(--surface);
-  border-color: var(--trait);
+  border-color: var(--bord);
   color: var(--encre);
 }
 
 .btn:active { opacity: 0.75; }
 
-.btn[aria-disabled="true"], .btn:disabled {
+.btn:disabled {
   background: transparent;
   border-color: var(--trait);
   color: var(--gris);
@@ -278,7 +284,7 @@ h2 {
   min-height: 60px;
   padding: 1rem 0.5rem;
   background: var(--surface);
-  border: 1px solid var(--trait);
+  border: 1px solid var(--bord);
   border-radius: var(--radius);
   font-family: inherit;
   font-size: 0.95rem;
@@ -311,7 +317,7 @@ h2 {
   width: 48px;
   height: 48px;
   background: var(--surface);
-  border: 1px solid var(--trait);
+  border: 1px solid var(--bord);
   border-radius: 50%;
   font-size: 1.25rem;
   color: var(--encre);
@@ -351,9 +357,8 @@ h2 {
   margin-top: auto;
   padding-top: 2.5rem;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--gris);
   text-align: center;
-  opacity: 0.7;
 }

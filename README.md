@@ -64,7 +64,7 @@ Les champs :
 
 | Champ | Role |
 |---|---|
-| `websiteUrl` | Site de la ferme. Tant qu'il vaut `https://example.com`, le bouton reste affiche mais desactive, libelle "Site bientot disponible". Des qu'une vraie URL est mise, il devient "Voir le site" et cliquable. |
+| `websiteUrl` | Site de la ferme. Tant qu'il vaut `https://example.com`, une ligne annonce "Site bientôt disponible". Des qu'une vraie URL est mise, le bouton "Voir le site" la remplace. |
 | `pricePerBox` | Prix d'une boite, en euros. |
 | `boxSize` | Nombre d'oeufs par boite. |
 | `maxQuantity` | Nombre maximum de boites commandables. |
